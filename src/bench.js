@@ -3,6 +3,12 @@ import { iterative, recursive, genCase, MAX_RECURSIVE_N } from './algo.js'
 const ALGOS = { iterative, recursive }
 const posInt = (x) => Number.isInteger(x) && x > 0
 
+export function median(arr) {
+  const s = [...arr].sort((a, b) => a - b)
+  const h = s.length >> 1
+  return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2
+}
+
 function time(fn, text, pattern, repeats) {
   const ts = []
   let comparisons = 0
@@ -11,8 +17,7 @@ function time(fn, text, pattern, repeats) {
     comparisons = fn(text, pattern).comparisons
     ts.push(performance.now() - t0)
   }
-  ts.sort((a, b) => a - b)
-  return { ms: ts[ts.length >> 1], comparisons }
+  return { ms: median(ts), comparisons }
 }
 
 export function runBench({ sizes, m, mode, algos, repeats, text, pattern }) {

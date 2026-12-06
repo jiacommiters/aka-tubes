@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { runBench } from './bench.js'
+import { runBench, median } from './bench.js'
 import { MAX_RECURSIVE_N } from './algo.js'
 
 const base = { m: 3, mode: 'worst', algos: ['iterative', 'recursive'], repeats: 3 }
@@ -36,3 +36,8 @@ describe('runBench', () => {
 function iterCount() { // 'ababab' vs 'ab': 3 matches*2 + 2 mismatches*1
   return 8
 }
+
+describe('median', () => {
+  it('odd length', () => expect(median([3, 1, 2])).toBe(2))
+  it('even length averages middle two', () => expect(median([4, 1, 3, 2])).toBe(2.5))
+})
