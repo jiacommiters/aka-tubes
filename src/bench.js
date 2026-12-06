@@ -1,0 +1,30 @@
+import { iterative, recursive, genCase, MAX_RECURSIVE_N } from './algo.js'
+
+const ALGOS = { iterative, recursive }
+const posInt = (x) => Number.isInteger(x) && x > 0
+
+function time(fn, text, pattern, repeats) {
+  const ts = []
+  let comparisons = 0
+  for (let k = 0; k < repeats; k++) {
+    const t0 = performance.now()
+    comparisons = fn(text, pattern).comparisons
+    ts.push(performance.now() - t0)
+  }
+  ts.sort((a, b) => a - b)
+  return { ms: ts[ts.length >> 1], comparisons }
+}
+
+export function runBench({ sizes, m, mode, algos, repeats, text, pattern }) {
+  if (!Array.isArray(sizes) || !sizes.every(posInt)) throw new Error('sizes must be positive integers')
+  if (!posInt(m)) throw new Error('m must be a positive integer')
+  const reps = posInt(repeats) ? repeats : 1
+  return sizes.map((n) => {
+    const c = text != null && pattern != null ? { text: text.slice(0, n), pattern } : genCase(n, m, mode)
+    const row = { n }
+    for (const a of algos) {
+      row[a] = a === 'recursive' && n > MAX_RECURSIVE_N ? { skipped: true } : time(ALGOS[a], c.text, c.pattern, reps)
+    }
+    return row
+  })
+}

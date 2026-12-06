@@ -1,0 +1,38 @@
+import { describe, it, expect } from 'vitest'
+import { runBench } from './bench.js'
+import { MAX_RECURSIVE_N } from './algo.js'
+
+const base = { m: 3, mode: 'worst', algos: ['iterative', 'recursive'], repeats: 3 }
+
+describe('runBench', () => {
+  it('worst-case comparisons equal (n-2)*3', () => {
+    const rows = runBench({ ...base, sizes: [10, 20] })
+    expect(rows.map((r) => r.n)).toEqual([10, 20])
+    for (const r of rows) {
+      expect(r.iterative.comparisons).toBe((r.n - 2) * 3)
+      expect(r.recursive.comparisons).toBe((r.n - 2) * 3)
+    }
+  })
+  it('skips recursive above MAX_RECURSIVE_N', () => {
+    const [r] = runBench({ ...base, sizes: [MAX_RECURSIVE_N + 1], algos: ['iterative', 'recursive'] })
+    expect(r.recursive).toEqual({ skipped: true })
+    expect(r.iterative.comparisons).toBeGreaterThan(0)
+  })
+  it('ms is non-negative number; absent algo key absent', () => {
+    const [r] = runBench({ ...base, sizes: [50], algos: ['iterative'] })
+    expect(r.iterative.ms).toBeGreaterThanOrEqual(0)
+    expect('recursive' in r).toBe(false)
+  })
+  it('uses text/pattern slice in Gutenberg mode', () => {
+    const [r] = runBench({ ...base, sizes: [6], text: 'abababab', pattern: 'ab' })
+    expect(r.iterative.comparisons).toBe(iterCount())
+  })
+  it('rejects bad input', () => {
+    expect(() => runBench({ ...base, sizes: [0] })).toThrow(/sizes/)
+    expect(() => runBench({ ...base, sizes: [1.5] })).toThrow(/sizes/)
+    expect(() => runBench({ ...base, sizes: [10], m: 0 })).toThrow(/m/)
+  })
+})
+function iterCount() { // 'ababab' vs 'ab': 3 matches*2 + 2 mismatches*1
+  return 8
+}
