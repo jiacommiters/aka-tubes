@@ -5,11 +5,36 @@ export default function CalcSection() {
   return (
     <section className="calc" aria-labelledby="calc-title">
       <h2 id="calc-title">Cara Menghitung Kompleksitas</h2>
-      <p>
-        Notasi: <code>n</code> = panjang teks, <code>m</code> = panjang pola. Operasi dasar = satu perbandingan
-        karakter <code>teks[i+j] === pola[j]</code>. Ada <code>k = n-m+1</code> posisi geser (<code>i = 0..n-m</code>).
-        Angka di kolom "perbandingan" pada tabel adalah nilai C(n) hasil hitungan ini.
-      </p>
+      <h3>Arti simbol dan variabel</h3>
+      <dl className="symbols">
+        {[
+          ['n', 'panjang teks (jumlah karakter yang dicari di dalamnya). Ini ukuran input.'],
+          ['m', 'panjang pola (frasa yang dicari), m ≤ n.'],
+          ['teks[x]', 'karakter ke-x pada teks, dihitung mulai dari 0.'],
+          ['pola[j]', 'karakter ke-j pada pola, j = 0..m−1.'],
+          ['i', 'posisi geser: indeks teks tempat pola diletakkan, i = 0..n−m.'],
+          ['j', 'indeks karakter pola yang sedang dibandingkan, j = 0..m−1.'],
+          ['teks[i+j] === pola[j]', 'operasi dasar: membandingkan satu karakter teks dengan satu karakter pola. Setiap evaluasi dihitung 1.'],
+          ['k = n−m+1', 'banyaknya posisi geser yang mungkin (i dari 0 sampai n−m).'],
+          ['C(n)', 'jumlah perbandingan karakter (operasi dasar) pada algoritma iteratif. Nilai ini muncul di kolom "perbandingan".'],
+          ['T(k)', 'jumlah perbandingan karakter pada algoritma rekursif untuk k posisi geser yang tersisa.'],
+          ['Σ', 'sigma, penjumlahan berulang. Σ(i=0..n−m) artinya jumlahkan untuk i = 0 sampai n−m.'],
+          ['S1, R1', 'aturan penjumlahan dari materi: S1 Σ 1 = u−l+1; R1 Σ c·f(i) = c·Σ f(i).'],
+          ['r, t_k', 'akar persamaan karakteristik dan bentuk umum solusinya: t_k = c₁·r^k + ...'],
+          ['b, d, p(k)', 'bentuk ruas kanan b^k·p(k) pada rekurensi non-homogen; d adalah derajat polinomial p(k).'],
+          ['c₁, c₂', 'konstanta yang dicari dari nilai awal (T(0), T(1)), atau batas atas dan bawah pada bukti Θ.'],
+          ['n₀', 'ambang n: batas asimtotik berlaku untuk semua n ≥ n₀.'],
+          ['Θ, O', 'notasi asimtotik: Θ batas ketat (atas dan bawah), O batas atas.'],
+          ['best, worst', 'kasus terbaik (pencocokan gagal di karakter pertama) dan terburuk (cocok sampai karakter terakhir pola).'],
+          ['MAX_RECURSIVE_N', 'batas n untuk algoritma rekursif (5000), agar tidak stack overflow.'],
+        ].map(([sym, desc]) => (
+          <div key={sym}>
+            <dt><code>{sym}</code></dt>
+            <dd>{desc}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>Angka di kolom "perbandingan" pada tabel adalah nilai C(n) hasil hitungan di bawah ini.</p>
 
       <h3>1. Algoritma iteratif (materi: Mathematical Analysis of Iterative Algorithm)</h3>
       <ol>

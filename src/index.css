@@ -49,3 +49,8 @@ tbody th { font-weight: 600; }
 .calc pre code { background: none; padding: 0; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.symbols { margin: 0 0 16px; border-top: 1px solid var(--rule); }
+.symbols > div { display: grid; grid-template-columns: minmax(120px, 30%) 1fr; gap: 4px 16px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.symbols dt, .symbols dd { margin: 0; }
+.symbols dd { font-size: 0.95rem; }
+@media (max-width: 560px) { .symbols > div { grid-template-columns: 1fr; } }
