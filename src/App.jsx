@@ -8,15 +8,29 @@ export default function App() {
   const [running, setRunning] = useState(false)
   const [error, setError] = useState('')
   const worker = useRef(null)
+  const book = useRef(null)
 
   useEffect(() => () => worker.current?.terminate(), [])
 
-  const onRun = (opts) => {
+  const onRun = async (opts) => {
     worker.current?.terminate()
+    setError('')
+    if (opts.mode === 'gutenberg') {
+      try {
+        if (book.current == null) {
+          const res = await fetch('/book.txt')
+          if (!res.ok) throw new Error()
+          book.current = await res.text()
+        }
+      } catch {
+        setError('Gagal memuat teks buku.')
+        return
+      }
+      opts = { ...opts, text: book.current }
+    }
     const w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' })
     worker.current = w
     setRunning(true)
-    setError('')
     w.onmessage = (e) => {
       if (e.data.error) setError(e.data.error)
       else setRows(e.data)

@@ -6,6 +6,8 @@ export default function Controls({ onRun, running }) {
   const [sizes, setSizes] = useState('1,10,20,50,100,500,1000,2000,5000')
   const [m, setM] = useState('5')
   const [mode, setMode] = useState('worst')
+  const [phrase, setPhrase] = useState('Mr. Darcy')
+  const gut = mode === 'gutenberg'
   const [errors, setErrors] = useState({})
 
   const submit = (e) => {
@@ -13,12 +15,15 @@ export default function Controls({ onRun, running }) {
     const errs = {}
     const parsed = parseSizes(sizes)
     if (parsed.error) errs.sizes = parsed.error
-    if (!/^[1-9]\d*$/.test(m)) errs.m = 'Isi bilangan bulat positif.'
+    if (gut && !phrase) errs.phrase = 'Isi frasa yang dicari.'
+    if (!gut && !/^[1-9]\d*$/.test(m)) errs.m = 'Isi bilangan bulat positif.'
     const chosen = Object.keys(algos).filter((a) => algos[a])
     if (!chosen.length) errs.algos = 'Pilih minimal satu algoritma.'
     setErrors(errs)
     if (Object.keys(errs).length) return
-    onRun({ sizes: parsed.sizes, m: Number(m), mode, algos: chosen, repeats: 5 })
+    onRun(gut
+      ? { sizes: parsed.sizes, mode, pattern: phrase, algos: chosen, repeats: 5 }
+      : { sizes: parsed.sizes, m: Number(m), mode, algos: chosen, repeats: 5 })
   }
 
   return (
@@ -40,11 +45,19 @@ export default function Controls({ onRun, running }) {
         <p id="sizes-err" className="error" role="alert">{errors.sizes}</p>
       </div>
 
-      <div className="field">
-        <label htmlFor="m">Panjang pola m</label>
-        <input id="m" value={m} onChange={(e) => setM(e.target.value)} aria-invalid={!!errors.m} aria-describedby="m-err" inputMode="numeric" />
-        <p id="m-err" className="error" role="alert">{errors.m}</p>
-      </div>
+      {gut ? (
+        <div className="field">
+          <label htmlFor="phrase">Frasa yang dicari (m = panjang frasa)</label>
+          <input id="phrase" value={phrase} onChange={(e) => setPhrase(e.target.value)} aria-invalid={!!errors.phrase} aria-describedby="phrase-err" />
+          <p id="phrase-err" className="error" role="alert">{errors.phrase}</p>
+        </div>
+      ) : (
+        <div className="field">
+          <label htmlFor="m">Panjang pola m</label>
+          <input id="m" value={m} onChange={(e) => setM(e.target.value)} aria-invalid={!!errors.m} aria-describedby="m-err" inputMode="numeric" />
+          <p id="m-err" className="error" role="alert">{errors.m}</p>
+        </div>
+      )}
 
       <div className="field">
         <label htmlFor="mode">Mode kasus</label>
@@ -52,6 +65,7 @@ export default function Controls({ onRun, running }) {
           <option value="best">Best case</option>
           <option value="worst">Worst case</option>
           <option value="random">Acak</option>
+          <option value="gutenberg">Gutenberg</option>
         </select>
       </div>
 

@@ -16,6 +16,7 @@ export default function ResultTable({ rows }) {
             <th scope="col">n</th>
             {has('iterative') && <><th scope="col">Iteratif (ms)</th><th scope="col">Iteratif (perbandingan)</th></>}
             {has('recursive') && <><th scope="col">Rekursif (ms)</th><th scope="col">Rekursif (perbandingan)</th></>}
+            <th scope="col">Kecocokan</th>
           </tr>
         </thead>
         <tbody>
@@ -24,6 +25,7 @@ export default function ResultTable({ rows }) {
               <th scope="row">{r.n}</th>
               {has('iterative') && cell(r.iterative)}
               {has('recursive') && cell(r.recursive)}
+              <td>{(r.iterative?.matches ?? r.recursive?.matches) ?? '-'}</td>
             </tr>
           ))}
         </tbody>

@@ -27,6 +27,14 @@ describe('runBench', () => {
     const [r] = runBench({ ...base, sizes: [6], text: 'abababab', pattern: 'ab' })
     expect(r.iterative.comparisons).toBe(iterCount())
   })
+  it('Gutenberg mode: m optional, matches counted', () => {
+    const [r] = runBench({ sizes: [6], algos: ['iterative', 'recursive'], text: 'abababab', pattern: 'ab' })
+    expect(r.iterative.matches).toBe(3)
+    expect(r.recursive.matches).toBe(3)
+  })
+  it('Gutenberg mode: n beyond text length rejects', () => {
+    expect(() => runBench({ ...base, sizes: [9], text: 'abababab', pattern: 'ab' })).toThrow(/melebihi panjang teks \(8\)/)
+  })
   it('rejects bad input', () => {
     expect(() => runBench({ ...base, sizes: [0] })).toThrow(/sizes/)
     expect(() => runBench({ ...base, sizes: [1.5] })).toThrow(/sizes/)
