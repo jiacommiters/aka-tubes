@@ -2,9 +2,9 @@ import { Chart as ChartJS, LineElement, PointElement, LinearScale, Tooltip, Lege
 import { Line } from 'react-chartjs-2'
 
 ChartJS.register(LineElement, PointElement, LinearScale, Tooltip, Legend)
-ChartJS.defaults.font.family = "ui-monospace, Consolas, Menlo, monospace"
-ChartJS.defaults.color = '#1b1a17'
-ChartJS.defaults.borderColor = '#cfc7b4'
+ChartJS.defaults.font.family = "'DM Mono', ui-monospace, Consolas, monospace"
+ChartJS.defaults.color = '#263b35'
+ChartJS.defaults.borderColor = '#d3d8cc'
 
 const series = (rows, key, label, color, dash, pointStyle) => ({
   label,
@@ -21,8 +21,8 @@ const series = (rows, key, label, color, dash, pointStyle) => ({
 export default function ResultChart({ rows }) {
   if (!rows.length) return null
   const datasets = []
-  if (rows.some((r) => r.iterative)) datasets.push(series(rows, 'iterative', 'Iteratif', '#1b1a17', [], 'rect'))
-  if (rows.some((r) => r.recursive)) datasets.push(series(rows, 'recursive', 'Rekursif', '#b83c15', [8, 5], 'triangle'))
+  if (rows.some((r) => r.iterative)) datasets.push(series(rows, 'iterative', 'Iteratif', '#263b35', [], 'rect'))
+  if (rows.some((r) => r.recursive)) datasets.push(series(rows, 'recursive', 'Rekursif', '#4a6b55', [8, 5], 'triangle'))
   const axis = (text) => ({ title: { display: true, text } })
   return (
     <section className="card" aria-label="Grafik">
