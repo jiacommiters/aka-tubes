@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Controls from './Controls.jsx'
 import ResultTable from './ResultTable.jsx'
 import ResultChart from './ResultChart.jsx'
+import CalcSection from './CalcSection.jsx'
 
 export default function App() {
   const [rows, setRows] = useState([])
@@ -53,6 +54,7 @@ export default function App() {
       </div>
       <ResultTable rows={rows} />
       <ResultChart rows={rows} />
+      <CalcSection />
     </main>
   )
 }
