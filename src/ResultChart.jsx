@@ -2,6 +2,9 @@ import { Chart as ChartJS, LineElement, PointElement, LinearScale, Tooltip, Lege
 import { Line } from 'react-chartjs-2'
 
 ChartJS.register(LineElement, PointElement, LinearScale, Tooltip, Legend)
+ChartJS.defaults.font.family = "ui-monospace, Consolas, Menlo, monospace"
+ChartJS.defaults.color = '#1b1a17'
+ChartJS.defaults.borderColor = '#cfc7b4'
 
 const series = (rows, key, label, color, dash, pointStyle) => ({
   label,
@@ -9,6 +12,7 @@ const series = (rows, key, label, color, dash, pointStyle) => ({
   borderColor: color,
   backgroundColor: color,
   borderDash: dash,
+  borderWidth: 2,
   pointStyle,
   pointRadius: 5,
   tension: 0,
@@ -17,11 +21,13 @@ const series = (rows, key, label, color, dash, pointStyle) => ({
 export default function ResultChart({ rows }) {
   if (!rows.length) return null
   const datasets = []
-  if (rows.some((r) => r.iterative)) datasets.push(series(rows, 'iterative', 'Iteratif', '#0f766e', [], 'circle'))
-  if (rows.some((r) => r.recursive)) datasets.push(series(rows, 'recursive', 'Rekursif', '#b45309', [8, 5], 'rectRot'))
+  if (rows.some((r) => r.iterative)) datasets.push(series(rows, 'iterative', 'Iteratif', '#1b1a17', [], 'rect'))
+  if (rows.some((r) => r.recursive)) datasets.push(series(rows, 'recursive', 'Rekursif', '#b83c15', [8, 5], 'triangle'))
   const axis = (text) => ({ title: { display: true, text } })
   return (
-    <div className="card chart-wrap">
+    <section className="card" aria-label="Grafik">
+      <h2>Grafik waktu eksekusi</h2>
+      <div className="chart-wrap">
       <Line
         aria-label="Grafik waktu eksekusi terhadap n"
         role="img"
@@ -34,6 +40,7 @@ export default function ResultChart({ rows }) {
           scales: { x: { type: 'linear', ...axis('n') }, y: { beginAtZero: true, ...axis('Waktu (ms)') } },
         }}
       />
-    </div>
+      </div>
+    </section>
   )
 }

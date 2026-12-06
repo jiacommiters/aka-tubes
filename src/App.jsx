@@ -45,8 +45,10 @@ export default function App() {
 
   return (
     <main>
-      <h1>Pencocokan String Naif: Iteratif vs Rekursif</h1>
-      <p className="lead">Bandingkan waktu eksekusi dan jumlah perbandingan karakter untuk berbagai ukuran teks n.</p>
+      <header>
+        <h1>Pencocokan String Naif: Iteratif vs Rekursif</h1>
+        <p className="lead">Bandingkan waktu eksekusi dan jumlah perbandingan karakter untuk berbagai ukuran teks n.</p>
+      </header>
       <Controls onRun={onRun} running={running} />
       <div aria-live="polite">
         {running && <p className="status">Sedang menjalankan pengukuran...</p>}

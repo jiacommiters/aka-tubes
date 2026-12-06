@@ -27,7 +27,7 @@ export default function Controls({ onRun, running }) {
   }
 
   return (
-    <form className="card controls" onSubmit={submit} noValidate>
+    <form className="card controls" onSubmit={submit} noValidate aria-label="Parameter">
       <fieldset>
         <legend>Algoritma</legend>
         {[['iterative', 'Iteratif'], ['recursive', 'Rekursif']].map(([k, label]) => (
