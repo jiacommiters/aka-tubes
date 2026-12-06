@@ -15,6 +15,8 @@ export default function App() {
   const onRun = async (opts) => {
     worker.current?.terminate()
     setError('')
+    setRows([])
+    setRunning(true)
     if (opts.mode === 'gutenberg') {
       try {
         if (book.current == null) {
@@ -24,19 +26,19 @@ export default function App() {
         }
       } catch {
         setError('Gagal memuat teks buku.')
+        setRunning(false)
         return
       }
       opts = { ...opts, text: book.current }
     }
     const w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' })
     worker.current = w
-    setRunning(true)
     w.onmessage = (e) => {
-      if (e.data.error) setError(e.data.error)
+      if (e.data.error) { setError(e.data.error); setRows([]) }
       else setRows(e.data)
       setRunning(false)
     }
-    w.onerror = () => { setError('Worker gagal dijalankan.'); setRunning(false) }
+    w.onerror = () => { setError('Worker gagal dijalankan.'); setRows([]); setRunning(false) }
     w.postMessage(opts)
   }
 

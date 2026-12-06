@@ -3,7 +3,7 @@ import { parseSizes } from './parseSizes.js'
 
 export default function Controls({ onRun, running }) {
   const [algos, setAlgos] = useState({ iterative: true, recursive: true })
-  const [sizes, setSizes] = useState('1,10,20,50,100,500,1000,2000,5000')
+  const [sizes, setSizes] = useState('5,10,20,50,100,500,1000,2000,5000,10000')
   const [m, setM] = useState('5')
   const [mode, setMode] = useState('worst')
   const [phrase, setPhrase] = useState('Mr. Darcy')

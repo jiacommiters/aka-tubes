@@ -23,6 +23,21 @@ describe('runBench', () => {
     expect(r.iterative.ms).toBeGreaterThanOrEqual(0)
     expect('recursive' in r).toBe(false)
   })
+  it('batching keeps counts and gives finite ms', () => {
+    const [r] = runBench({ ...base, sizes: [10], mode: 'best', m: 3 })
+    expect(Number.isFinite(r.iterative.ms)).toBe(true)
+    expect(r.iterative.ms).toBeGreaterThanOrEqual(0)
+    expect(r.iterative.comparisons).toBe(8)
+    const [w] = runBench({ ...base, sizes: [10] })
+    expect(w.iterative.comparisons).toBe(24)
+    expect(w.iterative.matches).toBe(0)
+  })
+  it('RangeError in recursive becomes skipped row', () => {
+    const impls = { iterative: () => ({ comparisons: 0, matches: [] }), recursive: () => { throw new RangeError('x') } }
+    const [r] = runBench({ ...base, sizes: [10], impls })
+    expect(r.recursive).toEqual({ skipped: true })
+    expect(r.iterative.comparisons).toBe(0)
+  })
   it('uses text/pattern slice in Gutenberg mode', () => {
     const [r] = runBench({ ...base, sizes: [6], text: 'abababab', pattern: 'ab' })
     expect(r.iterative.comparisons).toBe(iterCount())

@@ -1,4 +1,4 @@
-const cell = (r, key) => {
+const cell = (r) => {
   if (!r) return null
   if (r.skipped) return <td colSpan={2} className="skip">dibatasi (stack)</td>
   return <><td>{r.ms.toFixed(3)}</td><td>{r.comparisons}</td></>
