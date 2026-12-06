@@ -54,3 +54,6 @@ tbody th { font-weight: 600; }
 .symbols dt, .symbols dd { margin: 0; }
 .symbols dd { font-size: 0.95rem; }
 @media (max-width: 560px) { .symbols > div { grid-template-columns: 1fr; } }
+.team { list-style: none; margin: 16px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; font-weight: 600; }
+.team span { font-family: var(--mono); font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); margin-left: 6px; }
+.meta { margin: 0; font-family: var(--mono); font-size: 0.8rem; color: var(--ink-soft); }

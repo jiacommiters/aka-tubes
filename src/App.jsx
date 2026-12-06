@@ -48,6 +48,11 @@ export default function App() {
       <header>
         <h1>Pencocokan String Naif: Iteratif vs Rekursif</h1>
         <p className="lead">Bandingkan waktu eksekusi dan jumlah perbandingan karakter untuk berbagai ukuran teks n.</p>
+        <ul className="team" aria-label="Anggota kelompok">
+          <li>Muhammad Dzia Ilhaqi <span>103012500263</span></li>
+          <li>Ahmad Syadali Bima Birawa <span>103012500144</span></li>
+        </ul>
+        <p className="meta">IF-49-07 · Kode dosen: LDS · Analisis Kompleksitas Algoritma</p>
       </header>
       <Controls onRun={onRun} running={running} />
       <div aria-live="polite">
