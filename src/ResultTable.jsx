@@ -1,0 +1,33 @@
+const cell = (r, key) => {
+  if (!r) return null
+  if (r.skipped) return <td colSpan={2} className="skip">dibatasi (stack)</td>
+  return <><td>{r.ms.toFixed(3)}</td><td>{r.comparisons}</td></>
+}
+
+export default function ResultTable({ rows }) {
+  if (!rows.length) return null
+  const has = (k) => rows.some((r) => r[k])
+  return (
+    <div className="card table-wrap">
+      <table>
+        <caption>Hasil pengukuran</caption>
+        <thead>
+          <tr>
+            <th scope="col">n</th>
+            {has('iterative') && <><th scope="col">Iteratif (ms)</th><th scope="col">Iteratif (perbandingan)</th></>}
+            {has('recursive') && <><th scope="col">Rekursif (ms)</th><th scope="col">Rekursif (perbandingan)</th></>}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.n}>
+              <th scope="row">{r.n}</th>
+              {has('iterative') && cell(r.iterative)}
+              {has('recursive') && cell(r.recursive)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
