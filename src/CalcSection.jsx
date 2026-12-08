@@ -26,7 +26,7 @@ export default function CalcSection() {
           ['n₀', 'ambang n: batas asimtotik berlaku untuk semua n ≥ n₀.'],
           ['Θ, O', 'notasi asimtotik: Θ batas ketat (atas dan bawah), O batas atas.'],
           ['best, worst', 'kasus terbaik (pencocokan gagal di karakter pertama) dan terburuk (cocok sampai karakter terakhir pola).'],
-          ['MAX_RECURSIVE_N', 'batas n untuk algoritma rekursif (5000), agar tidak stack overflow.'],
+          ['MAX_RECURSIVE_N', 'batas n untuk algoritma rekursif (3000), agar tidak stack overflow.'],
         ].map(([sym, desc]) => (
           <div key={sym}>
             <dt><code>{sym}</code></dt>
@@ -88,7 +88,7 @@ Coba di tabel: pilih mode worst/best, n = 10, m = 3, lalu cocokkan.`}</pre>
       <p>
         Keduanya Θ(n·m) di kasus terburuk dan Θ(n) di kasus terbaik, dengan jumlah perbandingan yang sama persis.
         Bedanya hanya overhead: rekursi menambah satu stack frame per posisi geser (kedalaman n−m+1),
-        sehingga dibatasi di n = 5000 (<code>MAX_RECURSIVE_N</code>) agar tidak stack overflow.
+        sehingga dibatasi di n = 3000 (<code>MAX_RECURSIVE_N</code>) agar tidak stack overflow.
       </p>
     </section>
   )

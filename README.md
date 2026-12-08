@@ -16,7 +16,11 @@ Aplikasi membandingkan dua implementasi pencocokan string naif. Mode **iteratif*
 
 ## Batas ukuran rekursif
 
-Rekursi dibatasi pada `MAX_RECURSIVE_N = 5000` (nilai di `src/algo.js`) karena kedalaman tumpukan kira-kira sebanding dengan `n - m + 1`. Di atas batas ini mode rekursif tidak dijalankan agar tidak terjadi *stack overflow*.
+Rekursi dibatasi pada `MAX_RECURSIVE_N = 3000` (nilai di `src/algo.js`) karena kedalaman tumpukan kira-kira sebanding dengan `n - m + 1`. Di atas batas ini mode rekursif tidak dijalankan agar tidak terjadi *stack overflow*.
+
+## Variabel yang diubah
+
+Pada mode sintetis, pilih apakah yang diubah panjang teks `n` (dengan `m` tetap) atau panjang pola `m` (dengan `n` tetap). Mode Gutenberg hanya mengubah `n`.
 
 ## Aturan penghitungan perbandingan
 

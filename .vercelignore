@@ -4,3 +4,6 @@ docs
 node_modules
 dist
 .env.local
+
+*.csv
+Poster_*.png

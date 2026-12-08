@@ -3,27 +3,36 @@ import { parseSizes } from './parseSizes.js'
 
 export default function Controls({ onRun, running }) {
   const [algos, setAlgos] = useState({ iterative: true, recursive: true })
-  const [sizes, setSizes] = useState('5,10,20,50,100,500,1000,2000,5000,10000')
+  const [sizes, setSizes] = useState('5,10,20,50,100,500,1000,2000,3000,5000,10000')
   const [m, setM] = useState('5')
+  const [vary, setVary] = useState('n')
+  const [mList, setMList] = useState('5,10,50,100,200,500')
+  const [fixedN, setFixedN] = useState('3000')
   const [mode, setMode] = useState('worst')
   const [phrase, setPhrase] = useState('Mr. Darcy')
   const gut = mode === 'gutenberg'
+  const byM = !gut && vary === 'm'
   const [errors, setErrors] = useState({})
 
   const submit = (e) => {
     e.preventDefault()
     const errs = {}
-    const parsed = parseSizes(sizes)
+    const parsed = parseSizes(byM ? mList : sizes)
     if (parsed.error) errs.sizes = parsed.error
     if (gut && !phrase) errs.phrase = 'Isi frasa yang dicari.'
-    if (!gut && !/^[1-9]\d*$/.test(m)) errs.m = 'Isi bilangan bulat positif.'
+    const posInt = /^[1-9]\d*$/
+    if (!gut && !byM && !posInt.test(m)) errs.m = 'Isi bilangan bulat positif.'
+    if (byM && !posInt.test(fixedN)) errs.fixedN = 'Isi bilangan bulat positif.'
+    else if (byM && parsed.sizes?.some((x) => x > Number(fixedN))) errs.sizes = 'Setiap m harus ≤ n.'
     const chosen = Object.keys(algos).filter((a) => algos[a])
     if (!chosen.length) errs.algos = 'Pilih minimal satu algoritma.'
     setErrors(errs)
     if (Object.keys(errs).length) return
     onRun(gut
       ? { sizes: parsed.sizes, mode, pattern: phrase, algos: chosen, repeats: 5 }
-      : { sizes: parsed.sizes, m: Number(m), mode, algos: chosen, repeats: 5 })
+      : byM
+        ? { sizes: parsed.sizes, vary, n: Number(fixedN), mode, algos: chosen, repeats: 5 }
+        : { sizes: parsed.sizes, m: Number(m), mode, algos: chosen, repeats: 5 })
   }
 
   return (
@@ -40,8 +49,8 @@ export default function Controls({ onRun, running }) {
       </fieldset>
 
       <div className="field">
-        <label htmlFor="sizes">Daftar ukuran n (pisahkan dengan koma)</label>
-        <input id="sizes" value={sizes} onChange={(e) => setSizes(e.target.value)} aria-invalid={!!errors.sizes} aria-describedby="sizes-err" inputMode="numeric" />
+        <label htmlFor="sizes">Daftar ukuran {byM ? 'm' : 'n'} (pisahkan dengan koma)</label>
+        <input id="sizes" value={byM ? mList : sizes} onChange={(e) => (byM ? setMList : setSizes)(e.target.value)} aria-invalid={!!errors.sizes} aria-describedby="sizes-err" inputMode="numeric" />
         <p id="sizes-err" className="error" role="alert">{errors.sizes}</p>
       </div>
 
@@ -50,6 +59,12 @@ export default function Controls({ onRun, running }) {
           <label htmlFor="phrase">Frasa yang dicari (m = panjang frasa)</label>
           <input id="phrase" value={phrase} onChange={(e) => setPhrase(e.target.value)} aria-invalid={!!errors.phrase} aria-describedby="phrase-err" />
           <p id="phrase-err" className="error" role="alert">{errors.phrase}</p>
+        </div>
+      ) : byM ? (
+        <div className="field">
+          <label htmlFor="fixed-n">Panjang teks n (tetap)</label>
+          <input id="fixed-n" value={fixedN} onChange={(e) => setFixedN(e.target.value)} aria-invalid={!!errors.fixedN} aria-describedby="fixed-n-err" inputMode="numeric" />
+          <p id="fixed-n-err" className="error" role="alert">{errors.fixedN}</p>
         </div>
       ) : (
         <div className="field">
@@ -68,6 +83,16 @@ export default function Controls({ onRun, running }) {
           <option value="gutenberg">Gutenberg</option>
         </select>
       </div>
+
+      {!gut && (
+        <div className="field">
+          <label htmlFor="vary">Variabel yang diubah</label>
+          <select id="vary" value={vary} onChange={(e) => { setVary(e.target.value); setErrors({}) }}>
+            <option value="n">Panjang teks (n)</option>
+            <option value="m">Panjang pola (m)</option>
+          </select>
+        </div>
+      )}
 
       <button type="submit" disabled={running}>{running ? 'Menjalankan...' : 'Jalankan'}</button>
     </form>

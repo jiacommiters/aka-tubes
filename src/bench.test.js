@@ -50,6 +50,12 @@ describe('runBench', () => {
   it('Gutenberg mode: n beyond text length rejects', () => {
     expect(() => runBench({ ...base, sizes: [9], text: 'abababab', pattern: 'ab' })).toThrow(/melebihi panjang teks \(8\)/)
   })
+  it('vary m: sizes are pattern lengths, n stays fixed', () => {
+    const rows = runBench({ ...base, sizes: [2, 5], vary: 'm', n: 20 })
+    expect(rows.map((r) => [r.n, r.m])).toEqual([[20, 2], [20, 5]])
+    expect(rows.map((r) => r.iterative.comparisons)).toEqual([19 * 2, 16 * 5])
+    expect(() => runBench({ ...base, sizes: [2], vary: 'm', n: 0 })).toThrow(/n/)
+  })
   it('rejects bad input', () => {
     expect(() => runBench({ ...base, sizes: [0] })).toThrow(/sizes/)
     expect(() => runBench({ ...base, sizes: [1.5] })).toThrow(/sizes/)

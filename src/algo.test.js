@@ -31,7 +31,7 @@ describe('algo', () => {
     }
   })
   it('recursive survives MAX_RECURSIVE_N', () => {
-    expect(MAX_RECURSIVE_N).toBeGreaterThanOrEqual(5000)
+    expect(MAX_RECURSIVE_N).toBeGreaterThanOrEqual(3000)
     const { text, pattern } = genCase(MAX_RECURSIVE_N, 3, 'worst')
     expect(() => recursive(text, pattern)).not.toThrow()
   })

@@ -1,5 +1,5 @@
-// Largest text length the recursive matcher is verified safe for (stack depth ~ n-m+1).
-export const MAX_RECURSIVE_N = 5000
+// Recursion depth is ~ n-m+1; a browser worker (Edge) overflowed near n = 4000 on some runs.
+export const MAX_RECURSIVE_N = 3000
 
 const empty = (t, p) => !p || p.length > t.length
 

@@ -6,9 +6,9 @@ ChartJS.defaults.font.family = "'DM Mono', ui-monospace, Consolas, monospace"
 ChartJS.defaults.color = '#263b35'
 ChartJS.defaults.borderColor = '#d3d8cc'
 
-const series = (rows, key, label, color, dash, pointStyle) => ({
+const series = (rows, x, key, label, color, dash, pointStyle) => ({
   label,
-  data: rows.filter((r) => r[key] && !r[key].skipped).map((r) => ({ x: r.n, y: r[key].ms })),
+  data: rows.filter((r) => r[key] && !r[key].skipped).map((r) => ({ x: r[x], y: r[key].ms })),
   borderColor: color,
   backgroundColor: color,
   borderDash: dash,
@@ -21,15 +21,16 @@ const series = (rows, key, label, color, dash, pointStyle) => ({
 export default function ResultChart({ rows }) {
   if (!rows.length) return null
   const datasets = []
-  if (rows.some((r) => r.iterative)) datasets.push(series(rows, 'iterative', 'Iteratif', '#263b35', [], 'rect'))
-  if (rows.some((r) => r.recursive)) datasets.push(series(rows, 'recursive', 'Rekursif', '#4a6b55', [8, 5], 'triangle'))
+  const x = rows[0].m ? 'm' : 'n'
+  if (rows.some((r) => r.iterative)) datasets.push(series(rows, x, 'iterative', 'Iteratif', '#263b35', [], 'rect'))
+  if (rows.some((r) => r.recursive)) datasets.push(series(rows, x, 'recursive', 'Rekursif', '#4a6b55', [8, 5], 'triangle'))
   const axis = (text) => ({ title: { display: true, text } })
   return (
     <section className="card" aria-label="Grafik">
       <h2>Grafik waktu eksekusi</h2>
       <div className="chart-wrap">
       <Line
-        aria-label="Grafik waktu eksekusi terhadap n"
+        aria-label={`Grafik waktu eksekusi terhadap ${x}`}
         role="img"
         data={{ datasets }}
         options={{
@@ -37,7 +38,7 @@ export default function ResultChart({ rows }) {
           maintainAspectRatio: false,
           parsing: false,
           plugins: { legend: { display: true, labels: { usePointStyle: true } }, tooltip: { enabled: true } },
-          scales: { x: { type: 'linear', ...axis('n') }, y: { beginAtZero: true, ...axis('Waktu (ms)') } },
+          scales: { x: { type: 'linear', ...axis(x) }, y: { beginAtZero: true, ...axis('Waktu (ms)') } },
         }}
       />
       </div>
